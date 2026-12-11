@@ -77,6 +77,7 @@ def package(role, arch, artifacts, out, version):
         if role == "server":
             copy(stage, LINK / "simba-dbc-enable@.service", f"{UNIT}/simba-dbc-enable@.service")
             copy(stage, ROOT / "crates/session/README.md", "usr/share/doc/simba-server/SESSIONS.md")
+            copy(stage, ROOT / "crates/session/DISPLAY.md", "usr/share/doc/simba-server/DISPLAY.md")
             copy(stage, LINK / "ncm", f"{link_dest}/ncm", 0o755)
             ncm = stage / UNIT / "simba-ncm.service"
             ncm.write_text(ncm.read_text().replace("/usr/lib/simba/link", f"/{link_dest}"))
@@ -94,6 +95,7 @@ def package(role, arch, artifacts, out, version):
         example.parent.mkdir(exist_ok=True, parents=True)
         example.write_text(rule.replace("simba-dbc@", dbc_name) + "\n")
         copy(stage, ROOT / "packaging/INSTALL.md", f"usr/share/doc/{name}/INSTALL.md")
+        copy(stage, ROOT / "packaging/USB.md", f"usr/share/doc/{name}/USB.md")
         if role == "client":
             copy(stage, ROOT / "LICENSE", f"usr/share/doc/{name}/copyright")
 
